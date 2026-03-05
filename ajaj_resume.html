@@ -1,173 +1,348 @@
 <!DOCTYPE html>
 
+
+
 <html lang="en">
+
+
+
+
 
 
 
 <head>
 
+
+
 <meta charset="UTF-8" />
+
+
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+
+
 <title>Ajaj Ajmeri - Resume</title>
+
+
 
 <style>
 
+
+
 @page {
+
+
 
 size: A4;
 
+
+
 margin: 0.5in; /* Standard A4 print margin */
 
+
+
 }
+
+
+
 
 
 body {
 
+
+
 font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+
+
 
 font-size: 10.5pt;
 
+
+
 line-height: 1.4;
+
+
 
 color: #2d3748;
 
+
+
 margin: 0;
+
+
 
 padding: 10px 20px 20px 20px; /* Reduced top padding for body */
 
+
+
 background: #f7fafc;
 
+
+
 }
+
+
+
+
 
 
 
 #resume-container {
 
+
+
 /* This div is useful if you want a background behind the #resume div */
 
+
+
 }
+
+
+
+
 
 
 
 #resume {
 
+
+
 max-width: 8.5in;
+
+
 
 margin: 10px auto 20px auto; /* Reduced top margin */
 
+
+
 padding: 1in 0.75in; /* Padding inside the resume content area */
+
+
 
 background: white;
 
+
+
 box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+
 
 border-radius: 8px;
 
+
+
 }
+
+
+
+
 
 
 
 .fab-container { /* Container for multiple FABs */
 
+
+
 position: fixed;
+
+
 
 right: 25px;
 
+
+
 bottom: 25px;
+
+
 
 display: flex;
 
+
+
 flex-direction: column; /* Stack buttons vertically */
+
+
 
 gap: 15px; /* Space between buttons */
 
+
+
 z-index: 1000;
 
+
+
 }
+
+
+
+
 
 
 
 .fab {
 
+
+
 width: 60px;
+
+
 
 height: 60px;
 
+
+
 border-radius: 50%;
+
+
 
 background-color: #2b6cb0;
 
+
+
 color: white;
+
+
 
 font-size: 26px; /* Adjusted for potentially longer icons */
 
+
+
 display: flex;
+
+
 
 align-items: center;
 
+
+
 justify-content: center;
+
+
 
 cursor: pointer;
 
+
+
 box-shadow: 0 5px 15px rgba(43, 108, 176, 0.4);
+
+
 
 transition: background-color 0.3s ease, transform 0.3s ease;
 
+
+
 text-decoration: none; /* Remove underline if FAB is an <a> tag */
 
+
+
 }
+
+
 
 .fab:hover {
 
+
+
 background-color: #2c5282;
+
+
 
 transform: translateY(-2px);
 
+
+
 }
+
+
 
 /* Specific styling for download icon if using text/emoji */
 
+
+
 .fab-download::before {
+
+
 
 content: '📄'; /* Simple document emoji for download */
 
+
+
 }
+
+
+
+
 
 
 
 .header {
 
+
+
 text-align: center;
+
+
 
 margin-bottom: 25px;
 
+
+
 border-bottom: 2px solid #2b6cb0;
+
+
 
 padding-bottom: 20px;
 
+
+
 }
+
+
 
 /* Remove top border from the first .header div if it's the empty one */
 
+
+
 .header:first-child {
+
+
 
 border-bottom: none;
 
+
+
 margin-bottom: 0; /* Remove margin if it's just a spacer */
+
+
 
 padding-bottom: 0;
 
+
+
 }
+
+
 
 /* Ensure the actual content header has its styles */
 
+
+
 .header + .header {
+
+
 
 /* Styles for the second header are already defined */
 
+
+
 }
+
+
+
+
+
+
 
 
 
@@ -175,31 +350,63 @@ padding-bottom: 0;
 
 .name {
 
+
+
 font-size: 26pt;
+
+
 
 font-weight: 400; /* Default weight for the first name part */
 
+
+
 margin-bottom: 8px;
+
+
 
 letter-spacing: 1px;
 
+
+
 color: #1a202c;
 
+
+
 }
+
+
 
 .name .name-first {
 
+
+
 font-weight: 400; /* Explicitly normal weight */
 
+
+
 }
+
+
 
 .name .name-last {
 
+
+
 font-weight: 700; /* Bold */
+
+
 
 color: #1c3d5a; /* Dark Slate Blue - Updated color for Shaikh */
 
+
+
 }
+
+
+
+
+
+
 
 
 
@@ -207,81 +414,163 @@ color: #1c3d5a; /* Dark Slate Blue - Updated color for Shaikh */
 
 .title {
 
+
+
 font-size: 13pt;
+
+
 
 font-weight: 600;
 
+
+
 color: #4a5568;
+
+
 
 letter-spacing: 0.5px;
 
+
+
 margin-bottom: 12px;
+
+
 
 text-transform: uppercase;
 
+
+
 }
+
+
+
+
 
 
 
 .contact-info {
 
+
+
 font-size: 9.5pt;
+
+
 
 margin-bottom: 12px;
 
+
+
 color: #4a5568;
+
+
 
 line-height: 1.8; /* Increased line height for better spacing of contact details with icons */
 
+
+
 }
+
+
 
 .contact-info a {
 
+
+
 color: #2b6cb0;
+
+
 
 text-decoration: none;
 
+
+
 vertical-align: middle; /* Align link text with icons */
 
+
+
 }
+
+
 
 .contact-info a:hover {
 
+
+
 text-decoration: underline;
+
+
 
 color: #2c5282;
 
+
+
 }
+
+
 
 .contact-info .contact-item { /* For better alignment if needed */
 
+
+
 display: inline-block;
+
+
 
 margin-right: 12px; /* Increased spacing between contact items */
 
+
+
 line-height: 1.5; /* Ensure items on same line are spaced okay */
 
+
+
 }
+
+
 
 .contact-info .contact-item:last-child {
 
+
+
 margin-right: 0;
 
+
+
 }
+
+
 
 .contact-icon {
 
+
+
 width: 2em; /* Consistent icon size */
+
+
 
 height: 2em; /* Consistent icon size */
 
+
+
 display: inline-block;
+
+
 
 vertical-align: middle; /* Align icons with text */
 
+
+
 margin-right: 4px; /* Space between icon and text */
 
+
+
 }
+
+
+
+
+
+
 
 
 
@@ -289,61 +578,123 @@ margin-right: 4px; /* Space between icon and text */
 
 .quote {
 
+
+
 font-style: italic;
+
+
 
 font-size: 10.5pt;
 
+
+
 color: #718096;
+
+
 
 margin-top: 10px;
 
+
+
 }
+
+
+
+
 
 
 
 .section {
 
+
+
 margin-bottom: 25px;
 
+
+
 }
+
+
+
+
 
 
 
 .section-title {
 
+
+
 font-size: 16pt;
+
+
 
 font-weight: 700;
 
+
+
 margin-bottom: 15px;
+
+
 
 border-bottom: 1px solid #cbd5e0;
 
+
+
 padding-bottom: 8px;
+
+
 
 color: #2b6cb0;
 
+
+
 }
+
+
+
+
 
 
 
 .job {
 
+
+
 margin-bottom: 20px;
+
+
 
 padding-left: 10px;
 
+
+
 border-left: 3px solid #a0aec0;
+
+
 
 padding-bottom: 10px;
 
+
+
 }
+
+
 
 .job:last-child {
 
+
+
 margin-bottom: 0;
 
+
+
 }
+
+
+
+
+
+
 
 
 
@@ -351,97 +702,195 @@ margin-bottom: 0;
 
 .company {
 
+
+
 font-size: 11.5pt;
+
+
 
 font-weight: 600;
 
+
+
 margin-bottom: 3px;
+
+
 
 color: #2d3748;
 
+
+
 }
+
+
+
+
 
 
 
 .job-title {
 
+
+
 font-size: 10.5pt;
+
+
 
 font-weight: 500;
 
+
+
 text-transform: uppercase;
+
+
 
 letter-spacing: 0.5px;
 
+
+
 color: #4a5568;
 
+
+
 }
+
+
+
+
 
 
 
 .job-duration {
 
+
+
 font-size: 9.5pt;
+
+
 
 color: #718096;
 
+
+
 float: right;
 
+
+
 }
+
+
+
+
 
 
 
 .job-description {
 
+
+
 margin-top: 8px;
+
+
 
 font-size: 10pt;
 
+
+
 color: #4a5568;
 
+
+
 }
+
+
+
+
 
 
 
 .job-description ul {
 
+
+
 margin: 8px 0;
+
+
 
 padding-left: 20px;
 
+
+
 list-style-type: disc;
 
+
+
 }
+
+
+
+
 
 
 
 .job-description li {
 
+
+
 margin-bottom: 5px;
+
+
 
 line-height: 1.5;
 
+
+
 }
+
+
+
+
 
 
 
 .education-item {
 
+
+
 margin-bottom: 15px;
+
+
 
 padding-left: 10px;
 
+
+
 border-left: 3px solid #a0aec0;
+
+
 
 padding-bottom: 5px;
 
+
+
 }
+
+
 
 .education-item:last-child {
 
+
+
 margin-bottom: 0;
 
+
+
 }
+
+
+
+
+
+
 
 
 
@@ -449,749 +898,1558 @@ margin-bottom: 0;
 
 .degree {
 
+
+
 font-weight: 600;
+
+
 
 font-size: 10.5pt;
 
+
+
 color: #2d3748;
 
+
+
 }
+
+
+
+
 
 
 
 .institution {
 
+
+
 font-size: 10.5pt;
+
+
 
 margin-bottom: 3px;
 
+
+
 color: #4a5568;
 
+
+
 }
+
+
+
+
 
 
 
 .education-duration {
 
+
+
 font-size: 9.5pt;
+
+
 
 color: #718096;
 
+
+
 float: right;
 
+
+
 }
+
+
+
+
 
 
 
 .skills-grid {
 
+
+
 display: grid;
+
+
 
 grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 
+
+
 gap: 20px;
 
+
+
 }
+
+
+
+
 
 
 
 .skill-category {
 
+
+
 margin-bottom: 10px;
+
+
 
 background-color: #edf2f7;
 
+
+
 padding: 12px;
+
+
 
 border-radius: 6px;
 
+
+
 }
+
+
+
+
 
 
 
 .skill-category-title {
 
+
+
 font-weight: 600;
+
+
 
 font-size: 10pt;
 
+
+
 margin-bottom: 5px;
+
+
 
 color: #2b6cb0;
 
+
+
 }
+
+
+
+
 
 
 
 .skill-list {
 
+
+
 font-size: 9.5pt;
+
+
 
 line-height: 1.5;
 
+
+
 color: #4a5568;
 
+
+
 }
+
+
+
+
 
 
 
 .projects {
 
+
+
 margin-bottom: 15px;
 
+
+
 }
+
+
+
+
 
 
 
 .project {
 
+
+
 margin-bottom: 18px;
+
+
 
 padding: 12px;
 
+
+
 border: 1px solid #e2e8f0;
+
+
 
 border-radius: 6px;
 
+
+
 background-color: #f8fafc;
 
+
+
 }
+
+
 
 .project:last-child {
 
+
+
 margin-bottom: 0;
 
+
+
 }
+
+
+
+
 
 
 
 .project-title {
 
+
+
 font-weight: 600;
+
+
 
 font-size: 11pt;
 
+
+
 color: #2d3748;
 
+
+
 }
+
+
 
 .project-title a {
 
+
+
 color: #2b6cb0;
+
+
 
 text-decoration: none;
 
+
+
 font-size: 0.8em;
+
+
 
 margin-left: 5px;
 
+
+
 }
+
+
 
 .project-title a:hover {
 
+
+
 text-decoration: underline;
+
+
 
 color: #2c5282;
 
+
+
 }
+
+
+
+
 
 
 
 .project-description {
 
+
+
 font-size: 9.5pt;
+
+
 
 margin-top: 5px;
 
+
+
 color: #4a5568;
+
+
 
 line-height: 1.5;
 
+
+
 }
+
+
+
+
 
 
 
 .project-tech {
 
+
+
 font-size: 8.5pt;
+
+
 
 color: #718096;
 
+
+
 font-style: italic;
+
+
 
 margin-top: 6px;
 
+
+
 }
+
+
+
+
 
 
 
 .clearfix::after {
 
+
+
 content: "";
+
+
 
 display: table;
 
+
+
 clear: both;
 
+
+
 }
+
+
+
+
 
 
 
 .footer {
 
+
+
 text-align: center;
+
+
 
 font-size: 8.5pt;
 
+
+
 color: #718096;
+
+
 
 margin-top: 40px;
 
+
+
 border-top: 1px solid #e2e8f0;
+
+
 
 padding-top: 15px;
 
+
+
 }
+
+
+
+
 
 
 
 .projects h4 {
 
+
+
 font-size: 12pt;
+
+
 
 font-weight: 600;
 
+
+
 margin-bottom: 12px;
+
+
 
 margin-top: 20px;
 
+
+
 color: #1a202c;
 
+
+
 }
+
+
 
 .projects h4:first-of-type {
 
+
+
 margin-top: 0;
 
+
+
 }
+
+
+
+
 
 
 
 @media print {
 
+
+
 body {
+
+
 
 background: white;
 
+
+
 font-size: 10pt;
+
+
 
 color: #000000;
 
+
+
 padding: 0; /* Remove body padding for print */
 
+
+
 }
+
+
 
 #resume-container {
 
+
+
 /* No specific styles needed, #resume handles print margins */
 
+
+
 }
+
+
 
 #resume {
 
+
+
 box-shadow: none;
+
+
 
 margin: 0; /* Let @page margin handle it */
 
+
+
 padding: 0; /* Let @page margin handle it */
+
+
 
 border-radius: 0;
 
+
+
 max-width: 100%; /* Ensure it uses full printable area */
 
+
+
 }
+
+
 
 .fab-container { /* Hide FAB container and its contents */
 
+
+
 display: none !important;
 
+
+
 }
+
+
 
 .header, .section-title, .job, .education-item, .project, .footer {
 
+
+
 border-color: #cccccc;
 
+
+
 }
+
+
 
 .name .name-first, .name .name-last, .title, .section-title, .company, .degree, .project-title, .skill-category-title, .contact-info a {
 
+
+
 color: #000000 !important;
 
+
+
 }
+
+
 
 .name .name-last {
 
+
+
 color: #1c3d5a !important; /* Ensure updated color for Shaikh is used in print */
 
+
+
 }
+
+
 
 .contact-info a {
 
+
+
 text-decoration: underline !important;
 
+
+
 }
+
+
 
 .contact-icon { /* Ensure icons are not overly large in print if they render */
 
+
+
 max-width: 2em;
+
+
 
 max-height: 2em;
 
+
+
 }
+
+
 
 .skills-grid {
 
+
+
 grid-template-columns: 1fr 1fr;
 
+
+
 }
+
+
 
 .skill-category {
 
+
+
 background-color: #f0f0f0;
+
+
 
 border: 1px solid #dddddd;
 
+
+
 }
+
+
 
 .project {
 
+
+
 background-color: #f9f9f9;
+
+
 
 border: 1px solid #eeeeee;
 
+
+
 }
+
+
 
 /* Ensure the first empty header doesn't take up space */
 
+
+
 .header:first-child {
+
+
 
 display: none;
 
+
+
 }
+
+
+
 
 
 /* PAGE BREAK FIXES */
 
+
+
 /* Prevent headings from being orphaned at bottom of page */
+
+
 
 .projects h4 {
 
+
+
 page-break-after: avoid;
+
+
 
 break-after: avoid;
 
+
+
 orphans: 3;
+
+
 
 widows: 3;
 
+
+
 }
+
+
+
 
 
 /* Keep project items together */
 
+
+
 .project {
+
+
 
 page-break-inside: avoid;
 
+
+
 break-inside: avoid;
 
+
+
 }
+
+
+
 
 
 /* Keep job entries together */
 
+
+
 .job {
+
+
 
 page-break-inside: avoid;
 
+
+
 break-inside: avoid;
 
+
+
 }
+
+
+
 
 
 /* Keep education items together */
 
+
+
 .education-item {
+
+
 
 page-break-inside: avoid;
 
+
+
 break-inside: avoid;
 
+
+
 }
+
+
+
 
 
 /* Ensure section titles stay with their content */
 
+
+
 .section-title {
+
+
 
 page-break-after: avoid;
 
+
+
 break-after: avoid;
+
+
 
 orphans: 2;
 
+
+
 widows: 2;
 
+
+
 }
+
+
+
 
 
 /* Specific fix for Flutter Applications heading */
 
+
+
 .projects h4:nth-of-type(2) {
+
+
 
 page-break-before: auto;
 
+
+
 break-before: auto;
+
+
 
 margin-top: 25px;
 
+
+
 }
+
+
+
 
 
 /* Better control over project sections */
 
+
+
 .projects {
+
+
 
 orphans: 2;
 
+
+
 widows: 2;
 
+
+
 }
+
+
+
 
 
 /* Ensure minimum lines before page break */
 
+
+
 p, .job-description, .project-description {
+
+
 
 orphans: 2;
 
+
+
 widows: 2;
 
+
+
 }
+
+
+
 
 
 /* Keep skill categories together */
 
+
+
 .skill-category {
+
+
 
 page-break-inside: avoid;
 
+
+
 break-inside: avoid;
 
-}
+
 
 }
+
+
+
+}
+
+
+
+
 
 
 
 </style>
 
+
+
 </head>
+
+
+
+
 
 
 
 <body>
 
+
+
 <div id="resume-container">
+
+
 
 <div id="resume">
 
 
 
+
+
+
+
 <div class="header"></div> <div class="header">
+
+
 
 <div class="name">
 
+
+
 <span class="name-first">Ajaj</span> <span class="name-last">Ajmeri</span>
 
+
+
 </div>
+
+
 
 <div class="title">MOBILE APPLICATION DEVELOPER · SOFTWARE ENGINEER</div>
 
+
+
 <div class="contact-info">
+
+
 
 <span class="contact-item">Ahmedabad, Gujarat, India</span><br>
 
+
+
 <span class="contact-item"><img class="contact-icon" width="16" height="16" src="https://img.icons8.com/fluency/48/email-open.png" alt="email icon"> <a href="mailto:ajmeriajaj9@gmail.com">ajmeriajaj9@gmail.com</a></span> |
+
+
 
 <span class="contact-item"><img class="contact-icon" width="16" height="16" src="https://img.icons8.com/fluency/48/phone--v1.png" alt="phone icon"> <a href="tel:+919327546769">+91 9327546769</a></span><br>
 
+
+
 <span class="contact-item"><img class="contact-icon" width="16" height="16" src="https://img.icons8.com/color/480/linkedin.png" alt="linkedin icon"> <a href="https://in.linkedin.com/in/ajaj-ajmeri-11b7a522a?trk=public_profile_browsemap
- " target="_blank">linkedin.com/in/ajaj-ajmeri</a></span> |
+
+" target="_blank">linkedin.com/in/ajaj-ajmeri</a></span> |
+
+
 
 <span class="contact-item"><img class="contact-icon" width="16" height="16" src="https://img.icons8.com/color/48/github.png" alt="github icon"> <a href="https://github.com/ajmeriajaj/" target="_blank">github.com/ajajajmeri</a>
 
+
+
 </span>
 
+
+
 </div>
+
+
 
 <div class="quote">"Delivering high-quality, maintainable code in fast-paced environments."</div>
 
+
+
 </div>
 
 
 
+
+
+
+
 <div class="section">
+
+
 
 <div class="section-title">Summary</div>
 
-<p style="text-align: justify; color: #4a5568;">A motivated and detail-oriented Mobile Application Developer with 2 years of hands-on experience specializing in native Android development. Proficient in building robust applications using Kotlin, MVVM, Clean Architecture, and modern Jetpack components. Concurrently developed skills in cross-platform development as a junior Flutter Developer, gaining practical experience with state management solutions like Bloc and Provider. Passionate about writing clean, maintainable code and eager to contribute to challenging projects in both native and hybrid mobile environments.
+
+
+<p style="text-align: justify; color: #4a5568;">Dynamic Mobile Developer with 2+ years of experience building robust native Android and Flutter applications. Highly skilled in Kotlin, Jetpack components, and state management, with a strong track record of implementing Clean Architecture. Recently expanded expertise into AI integrations (ChatGPT-4o), complex data visualization (YCharts), and automated deployment (CI/CD). Dedicated to writing clean code and creating seamless user experiences across mobile platforms.
+
+
 
 </p>
+
+
 
 </div>
 
 
 
+
+
+
+
 <div class="section">
+
+
 
 <div class="section-title">Work Experience</div>
 
 
+<div class="job clearfix">
+
+
+
+<div class="company">Swifty Brains LLP</div>
+
+
+
+<div class="job-duration">Jan 2026 - Present</div>
+
+
+
+<div class="job-title">ANDROID DEVELOPER</div>
+
+
+
+<div class="job-description">
+
+
+
+<ul>
+
+
+
+<li>Data Visualization: Built interactive dashboards utilizing the YCharts library to accurately render real-time sales data, bar charts, and linear indicators.</li>
+
+
+
+<li>UI/UX Engineering: Implemented complex UI modules mapped perfectly to Figma designs, developing fluid dynamic expense lists and custom bottom navigation architectures.</li>
+
+
+
+<li>AI Integration: Engineered a custom, responsive chat interface and seamlessly integrated the ChatGPT-4o API to enable intelligent, real-time conversational capabilities within the application.</li>
+
+
+
+<li>DevOps & Deployment: Managed secure app signing configurations (JKS files) and maintained CI/CD pipelines, ensuring smooth and error-free releases for Android codebases.</li>
+
+
+
+</ul>
+
+
+
+</div>
+
+
+
+</div>
+
 
 <div class="job clearfix">
+
+
 
 <div class="company">Communities Heritage Private Limited</div>
 
-<div class="job-duration">Jan. 2025- Present</div>
+
+
+<div class="job-duration">Jan 2025 - Dec 2025</div>
+
+
 
 <div class="job-title">JUNIOR MOBILE APPLICATION DEVELOPER</div>
 
+
+
 <div class="job-description">
+
+
 
 <ul>
 
+
+
 <li>Core Android Development: Developed and maintained key features for native Android applications using Kotlin, MVVM, and modern Jetpack components.</li>
+
+
 
 <li>Architectural Improvement: Contributed to the refactoring of the codebase by applying Clean Architecture principles to improve scalability and maintainability.</li>
 
+
+
 <li>Flutter Development: Assisted in the development of a Flutter application, focusing on building UI components and implementing state management using Bloc and Provider.</li>
+
+
 
 <li>Performance & Optimization: Optimized application performance by integrating Coroutines for asynchronous operations and improving data handling with Room and Retrofit.</li>
 
+
+
 </ul>
 
-</div>
+
 
 </div>
+
+
+
+</div>
+
+
+
+
 
 
 
 <div class="job clearfix">
 
+
+
 <div class="company">Amin Softtech LLP</div>
 
-<div class="job-duration">Oct 2023 - Dec. 2024</div>
+
+
+<div class="job-duration">Oct 2023 - Dec 2024</div>
+
+
 
 <div class="job-title">ANDROID - INTERN</div>
 
+
+
 <div class="job-description">
+
+
 
 <ul>
 
+
+
 <li>Core Learning: Gained a strong foundation in professional Android development by working on a live application under the guidance of senior developers.</li>
+
+
 
 <li>Architecture & Principles: Learned and applied MVVM (Model-View-ViewModel) and Clean Architecture principles to write organized and maintainable code.</li>
 
+
+
 <li>Practical Contribution: Assisted the development team by resolving bugs, implementing small UI features, and working with key Jetpack components.</li>
+
+
 
 <li>Team Collaboration: Actively participated in team meetings and code reviews to understand project requirements and learn industry best practices for software development.
 
+
+
 </li>
+
+
 
 </ul>
 
-</div>
+
 
 </div>
+
+
+
+</div>
+
+
+
 
 
 <div class="section">
+
+
 
 <div class="section-title">Key Projects</div>
 
 
 
+
+
+
+
 <div class="projects">
+
+
 
 <h4 style="font-size: 11pt; margin-bottom: 10px;">ANDROID APPLICATIONS</h4>
 
 
+<div class="project">
+
+
+
+<div class="project-title">Chat with PDF</div>
+
+
+
+<div class="project-description">Developed a native Android application that enables users to interactively converse with PDF documents. Structured the app using a robust MVVM architecture for clean, maintainable code. Seamlessly integrated the ChatGPT-4o API for real-time context-aware responses, implemented secure Google Play Billing logic for in-app purchases, and integrated Firebase Crashlytics for real-time crash reporting and app stability monitoring.</div>
+
+
+
+<div class="project-tech">Technologies: Kotlin, MVVM, ChatGPT-4o API, Google Play Billing, Firebase Crashlytics, Coroutines</div>
+
+
+
+</div>
+
+
+
 
 <div class="project">
+
+
 
 <div class="project-title">MyCo
 
+
+
 - Your Business App | <a href="https://play.google.com/store/apps/details?id=com.mycompany.fhpl"
+
+
 
 target="_blank"> Google Play</a></div>
 
+
+
 <div class="project-description">Contributed as a junior developer to the MyCo native Android application, a scalable business management tool. My role focused on developing new features and resolving bugs while strictly adhering to the project's MVVM and Clean Architecture principles. This ensured the creation of a maintainable and robust codebase using Kotlin, Retrofit for API integration, and Room for local data persistence.</div>
+
+
 
 <div class="project-tech">Technologies: Kotlin, MVVM, Retrofit, Room, Firebase</div>
 
+
+
 </div>
+
+
 
 <div class="project">
 
+
+
 <div class="project-title">FlipZone
+
+
 
 - E-Commerce</div>
 
+
+
 <div class="project-description">Designed, developed, and architected the Flip Zone Android application from the ground up as a personal project. I implemented a robust MVVM architecture using Kotlin to ensure a clean, scalable, and maintainable code structure. I engineered all core features, including integrating RESTful APIs with Retrofit and managing a local database with Room, while utilizing a full suite of Jetpack components to build a modern and responsive user interface.</div>
+
+
 
 <div class="project-tech">Technologies: Kotlin, MVVM, Retrofit, SharedPreference</div>
 
+
+
 </div>
+
+
+
 
 
 <h4 style="font-size: 11pt; margin-bottom: 10px; margin-top: 15px;">FLUTTER APPLICATIONS</h4>
 
 
+
+
+
 <div class="project">
+
+
 
 <div class="project-title">Myco - Your Business App</div>
 
+
+
 <div class="project-description">Following Clean Architecture principles, I contributed to building the MyCo app in Flutter by developing responsive UI, integrating RESTful APIs for data handling, and implementing state management with Bloc and Provider.</div>
+
+
 
 <div class="project-tech">Technologies: Flutter, Bloc, Hive, Firebase</div>
 
-</div>
+
 
 </div>
 
+
+
 </div>
+
+
+
+</div>
+
+
+
+
 
 
 
 <div class="section">
+
+
 
 <div class="section-title">Technical Skills</div>
 
+
+
 <div class="skills-grid">
+
+
 
 <div>
 
+
+
 <div class="skill-category">
+
+
 
 <div class="skill-category-title">Android Development:</div>
 
+
+
 <div class="skill-list">Kotlin, Java, MVVM, Clean Architecture, Dagger/Hilt, Jetpack
+
+
 
 Compose, Coroutines, Flow, LiveData, Jetpack Components</div>
 
+
+
 </div>
 
+
+
 <div class="skill-category">
+
+
 
 <div class="skill-category-title">Flutter Development:</div>
 
+
+
 <div class="skill-list">Dart, Bloc, GetX, Provider, GetIt DI, Riverpod, Cubit, Flutter
+
+
 
 Widgets, State Management</div>
 
-</div>
+
 
 </div>
+
+
+
+</div>
+
+
 
 <div>
 
+
+
 <div class="skill-category">
+
+
 
 <div class="skill-category-title">Backend & APIs:</div>
 
+
+
 <div class="skill-list">RESTful APIs, Retrofit, Firebase</div>
+
+
 
 </div>
 
+
+
 <div class="skill-category">
+
+
 
 <div class="skill-category-title">Database & Storage:</div>
 
+
+
 <div class="skill-list">SQLite, Room, DataStore, Hive, Firestore, Cloud Storage</div>
 
+
+
 </div>
+
+
 
 <div class="skill-category">
 
+
+
 <div class="skill-category-title">Tools & Others:</div>
+
+
 
 <div class="skill-list">Git, CI/CD, Unit Testing, UI Testing, Google Play Console,
 
+
+
 Third-Party Libraries</div>
 
-</div>
+
 
 </div>
 
-</div>
+
 
 </div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
 
 
 
 <div class="section">
+
+
 
 <div class="section-title">Education</div>
 
 
 
+
+
+
+
 <div class="education-item clearfix">
+
+
 
 <div class="institution">Silver Oak University</div>
 
+
+
 <div class="education-duration">July 2022 - June 2025</div>
+
+
 
 <div class="degree">BTech IN INFORMATION TECHNOLOGY</div>
 
+
+
 <div style="font-size: 9pt; margin-top: 3px; color: #718096;">Ahmedabad, Gujarat, India</div>
 
+
+
 </div>
+
+
+
+
 
 
 
 <div class="education-item clearfix">
 
+
+
 <div class="institution">Aditya Silver Oak Institute & Technology (GTU Affiliated)</div>
+
+
 
 <div class="education-duration">July 2019 - March 2022</div>
 
+
+
 <div class="degree">DIPLOMA IN INFORMATION TECHNOLOGY</div>
+
+
 
 <div style="font-size: 9pt; margin-top: 3px; color: #718096;">Ahmedabad, Gujarat, India</div>
 
-</div>
+
 
 </div>
+
+
+
+</div>
+
+
+
+
 
 
 
 <div class="footer">
 
+
+
 AJAJ AJMERI · RÉSUMÉ
 
+
+
 </div>
+
+
 
 </div> </div> <div class="fab-container">
 
+
+
 <div class="fab fab-download" onclick="window.print()" title="Download PDF (Use 'Save as PDF' in print dialog)">
 
-</div>
+
 
 </div>
+
+
+
+</div>
+
+
+
+
 
 
 
 </body>
+
+
 
 </html>
